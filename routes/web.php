@@ -4,8 +4,15 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [SiteController::class, 'home']);
+//site
+Route::get('/', [SiteController::class, 'home'])-> name('site.index');
 
-Route::get('/login', [LoginController::class, 'index']);
-
+//login
+Route::get('/login', [LoginController::class, 'index'])->name('site.login');
 Route::post('/login', [LoginController::class, 'authenticate']);
+
+//Auth
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [SiteController::class, 'dashboard'])->name('site.dashboard');
+    Route::post('/logout', [LoginController::class, 'logout'])->name('auth.logout');
+});
